@@ -73,3 +73,11 @@ async function checkMapping(page) {
 | [2강 분류](https://hanzi-cho.github.io/ondevice-ai-visualized/#/inside-a-network/1) | `js/lessons.js`에서 이름별 점수를 내는 두 장면의 `in: 'boxed'`를 점수 강조로 바꾼다. 위치 좌표를 출력하는 장면에만 검출 상자를 쓴다. | 고양이라는 답만으로 사진 속 위치를 알 수 있는가? [분류](https://ai.google.dev/edge/mediapipe/solutions/vision/image_classifier) · [검출](https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector) |
 | [6강 시간표](https://hanzi-cho.github.io/ondevice-ai-visualized/#/life-of-an-inference/7) | 마지막 `quiz.why`에서 구간별로 실제 줄일 수 있는 시간을 비교한다. 직렬 16 ms에서 추론 5 → 4는 15 ms, 전처리 3 → 1은 14 ms다. | 더 짧은 구간을 고쳐도 더 많이 아낄 수 있는가? 겹쳐 실행될 때는 전체 시간을 다시 측정한다. |
 | [5강 정리](https://hanzi-cho.github.io/ondevice-ai-visualized/#/four-budgets/6) | `main.js`의 기존 `done`은 ‘다 봤어요’ 이력으로 둔다. 정답 이력은 퀴즈 응답 시에만 별도 기록하고 오답에는 다시 만질 조작을 연결한다. | 마지막 링크를 처음 열었을 때 풀이 수는 0인가? 정답을 두 번 골라도 한 문제만 집계되는가? |
+
+## 4. 공유 버퍼 장면에서 ‘언제 읽어도 될까’를 묻는다
+
+[DMA 입문 글](https://insid2embedded.com/dma-basics-note/)은 전송 설정, 실제 이동, 완료 확인을 나눠 보여 준다. 이 순서를 [7강 DRAM 실험](https://hanzi-cho.github.io/ondevice-ai-visualized/#/cpu-npu/2)에 적용한다. MCU의 전송 방식과 모바일 NPU의 내부 구현이 같다고 가정하지 않는다.
+
+- [대본](../js/partition-lesson.js)의 ‘공유 버퍼 · 비동기’ 경로에서 **쓰기 중**에 멈춘다. “두 장치가 같은 버퍼를 봅니다. CPU가 지금 할 수 있는 일은 무엇일까요?”
+- [모션](../js/partition-motion.js)의 기존 재생 위치로 ‘독립 작업’과 ‘결과 읽기’를 구분한다. 이 수업의 비동기 예시에서는 독립 작업이 가능하고, 해당 결과는 완료를 확인한 뒤에 읽는다.
+- **확인** · 읽기 허용 뒤에 쓰기 중으로 되감으면 읽기 강조도 사라져야 한다. 복사·변환 경로로 바꿔도 완료 신호와 형식 변환이 구별되는지 본다. [LiteRT NPU 실행 참고](https://developers.google.com/edge/litert/next/npu)
