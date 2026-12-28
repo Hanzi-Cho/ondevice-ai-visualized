@@ -1,0 +1,35 @@
+.new-lesson{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;border-block:1px solid var(--line);padding:18px 4px;margin-top:28px;text-decoration:none;font-weight:600}
+.new-lesson b,.new-lesson span,.sources a,.text>p a{color:var(--accent)}
+.new-lesson span{margin-left:auto}
+.new-lesson:hover,.sources a:hover{text-decoration:underline}
+.sources{display:grid;gap:6px;margin-bottom:16px;font-size:15px}
+.text code,.sdk pre{font: .88em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+.text code{display:inline-block;max-width:100%;background:var(--ground);padding:1px 4px;border-radius:4px}
+.sdk{margin-bottom:16px;font-size:16px}
+.sdk summary{font-weight:600;cursor:pointer;color:var(--accent)}
+.sdk p,.sdk pre{margin:10px 0}
+.sdk pre{padding:12px;background:var(--ground);border-radius:8px;white-space:pre-wrap;user-select:all}
+.motion{margin:auto;width:100%;max-width:834px;padding:clamp(18px,3vw,40px);font-variant-numeric:tabular-nums}
+.motion h2{font-size:clamp(21px,2vw,27px);letter-spacing:-.025em}
+.motion-sub{font-size:15px;color:var(--soft);margin:5px 0 16px}
+.motion svg{display:block;width:100%;max-height:48dvh;margin:18px auto;
+  background:radial-gradient(circle at center,color-mix(in srgb,var(--trace) 26%,transparent) 1px,transparent 1.2px) center / 18px 18px}
+.motion text{font-weight:600;letter-spacing:-.02em}
+.motion button{border:none;background:var(--panel);padding:8px 14px;border-radius:9px;font-size:15px;font-weight:600;min-height:42px}
+.motion button:hover{box-shadow:0 0 0 2px var(--accent)}
+.motion-tabs,.motion-controls{display:flex;gap:8px;align-items:center}
+.motion-tabs button[aria-pressed=true]{color:var(--page);background:var(--ink)}
+.motion-caption{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--trace);padding:16px 0 12px;min-height:7em;font-weight:500;line-height:1.55}
+.motion-caption b{white-space:nowrap;font-size:15px;color:var(--accent)}
+.motion .motion-play{background:var(--accent);color:var(--on-accent);min-width:86px}
+.motion input{min-width:0;flex:1;accent-color:var(--accent);cursor:pointer;height:34px}
+.motion .sl output{min-width:5em}
+@media(max-width:900px){
+  .motion{padding:18px 12px}
+  .motion-sub{font-size:14px}
+  .motion svg{max-height:none}
+  .motion button{padding:7px 10px;font-size:14px}
+  .motion-caption{gap:8px;font-size:15px;min-height:8em}
+  .motion-tabs button{flex:1}
+  .lesson:has(.motion) .sources,.lesson:has(.motion) .sdk{order:3;margin-top:16px}
+}

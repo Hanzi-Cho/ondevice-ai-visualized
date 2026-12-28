@@ -12,6 +12,13 @@
 4. CPU, GPU, NPU
 5. 네 가지 예산
 6. 추론 한 번의 일생
+7. [CPU와 NPU 사이의 왕복](https://hanzi-cho.github.io/ondevice-ai-visualized/#/cpu-npu/1)
+
+### 7강 실험
+
+- [분산과 배치](https://hanzi-cho.github.io/ondevice-ai-visualized/#/cpu-npu/3)에서 경계 비용을 0.125 ms로 두면 두 실행 시간이 같아집니다. 직렬 실행을 가정하며 각 전환 비용은 한 번만 더합니다.
+- [LiteRT 병합](https://hanzi-cho.github.io/ondevice-ai-visualized/#/cpu-npu/4)에서 CPU 의존성을 추가해 같은 구간을 묶을 수 없는 이유를 확인합니다. 다음 단계에 나오는 수치는 [Google 12월 릴리스](https://developers.google.com/edge/litert/releases/litert_dec)의 MT6993 오디오 인코더 단독 측정값입니다.
+- [QNN 패키지](https://hanzi-cho.github.io/ondevice-ai-visualized/#/cpu-npu/6)에서 CPU와 HTP 구현을 비교합니다. [Qualcomm QAIRT 예제](https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/op_package_gen_example.html)를 바탕으로 만든 설명용 모션입니다. 브라우저에서 SDK를 실행하지 않습니다.
 
 ## 고치는 방법
 
@@ -22,6 +29,7 @@
 | 강의 글, 장면 대본, 퀴즈 | `js/lessons.js` |
 | 장면에 놓이는 부품과 길 | `js/worlds.js` |
 | 직접 만지는 실험 | `js/widgets.js` |
+| 7강 대본과 모션 | `js/partition-lesson.js`, `js/partition-motion.js`, `css/partition.css` |
 | 장면을 그리고 움직이는 엔진 | `js/iso.js` |
 | 색과 배치 | `css/style.css` |
 

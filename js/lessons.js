@@ -1,6 +1,7 @@
 // 강의 내용. 글과 대본만 있어서, 여기만 고치면 강의가 바뀐다.
 // script의 사건: go(이동) / work(계산) / say(자막) / set(이름표) / state(상태) / with(동시에)
 import { soc, city, scale, net, train } from './worlds.js';
+import { partitions } from './partition-lesson.js';
 
 const cloudTrip = [
   { work: 'cam', say: '카메라가 사진을 찍어요.', set: { cam: '사진' } },
@@ -156,7 +157,7 @@ export const lessons = [
           { go: ['dram', 'npu'], tok: 'weight', n: 5, ms: 4000, say: '다음 층의 가중치를 또 기다려요.', set: { npu: '' } }, { work: 'npu', ms: 1100, say: '또 금방 끝나요.' },
         ] },
       { short: '떠넘기기', title: 'NPU가 모르는 계산이 끼면', world: soc, focus: ['npu', 'dram', 'cpu'],
-        body: ['NPU는 정해진 계산만 할 줄 알아요. 모르는 계산을 만나면 그 부분만 CPU에 떠넘기는데, 이걸 **폴백(fallback)**이라고 해요.', '떠넘길 때마다 메모리를 왕복해요. "NPU로 돌렸는데 왜 느리지?"의 흔한 원인이에요.'],
+        body: ['NPU가 지원하지 않는 계산을 CPU가 대신하는 걸 **폴백(fallback)**이라고 해요.', '이 예에서는 메모리를 거쳐 결과를 주고받아요. 버퍼를 공유해도 다음 계산이 기다릴 수 있어요. <a href="#/cpu-npu/1">7강에서 왕복 비용을 실험해요.</a>'],
         script: [
           { work: 'npu', say: '1번부터 5번 층까지는 NPU가 잘해요.', set: { npu: '6층: 몰라요', cpu: '' } }, { go: ['npu', 'dram', 'cpu'], tok: 'image', label: '중간 결과', say: '6번 층은 모르는 계산이에요. CPU로 보내요.', set: { npu: '', cpu: '6층' } },
           { work: 'cpu', say: 'CPU가 대신 계산해요. NPU는 놀고 있어요.', set: { cpu: '', npu: '' } }, { go: ['cpu', 'dram', 'npu'], tok: 'image', label: '중간 결과', say: '다시 NPU로 돌아와요.', set: { npu: '7층부터' } }, { work: 'npu', say: '나머지 층을 이어서 계산해요.' },
@@ -208,6 +209,7 @@ export const lessons = [
         quiz: { q: '전체 16밀리초 중 NPU가 5밀리초예요. 무엇부터 할까요?', a: ['무조건 더 빠른 NPU를 찾는다', '나머지 11밀리초가 어디서 쓰이는지 본다'], ok: 1, why: '가장 긴 구간을 줄여야 전체가 줄어요. 이 이야기가 2부부터의 출발점이에요.' } },
     ],
   },
+  partitions,
 ];
 
 export const roadmap = ['숫자와 텐서', '엣지용 모델 구조', '모델 줄이기', '하드웨어 속으로', '컴파일러와 런타임', 'TinyML: 마이크로컨트롤러', '실제 칩 사례 연구', '온디바이스 앱 만들기', '전부 이어 붙이기'];

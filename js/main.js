@@ -35,6 +35,7 @@ function home() {
   drop(); document.title = '온디바이스 AI 들여다보기';
   app.className = 'home';
   app.innerHTML = `<section class="hero"><div class="intro"><h1>카메라에 들어온 빛이 ‘고양이’가 되기까지</h1><p>휴대폰 속 AI가 어떻게 움직이는지, 데이터가 오가는 모습을 눈으로 따라가며 배워요. 수식 없이 시작해요.</p><p class="go"><a class="btn" href="#/${lessons[0].id}/1">1강부터 시작하기</a></p></div><div class="stage"></div></section>
+    <a class="new-lesson" href="#/cpu-npu/1"><b>7강 실험</b> CPU가 더 일해도 빨라질까요? <span>LiteRT · QNN →</span></a>
     <section class="list"><h2>1부. 온디바이스 AI의 기본 구조</h2><ol>${listItems()}</ol></section>
     <section class="next"><h2>앞으로 만들 이야기</h2><ol start="2">${roadmap.map(r => `<li>${r}</li>`).join('')}</ol></section>`;
   stage = makeStage(app.querySelector('.stage')); stage.setWorld(soc); stage.setStep({ script: life });
@@ -49,6 +50,8 @@ function lesson(li, si, scene) {
   const text = app.querySelector('.text'), box = app.querySelector('.stage');
   text.innerHTML = `<p class="where">${li + 1}강 ${L.title}</p><nav class="steps" aria-label="이 강의의 단계">${L.steps.map((s, i) => `<a href="#/${L.id}/${i + 1}" ${i === si ? 'aria-current="step"' : ''}>${s.short}</a>`).join('')}</nav>
     <h1>${S.title}</h1>${S.body.map(p => `<p>${md(p)}</p>`).join('')}
+    ${S.detail ? `<details class="sdk"><summary>${S.detail.title}</summary>${S.detail.html}</details>` : ''}
+    ${S.sources ? `<aside class="sources">${S.sources.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label} ↗</a>`).join('')}</aside>` : ''}
     ${S.quiz ? `<div class="quiz"><h2>${S.quiz.q}</h2>${S.quiz.a.map((a, i) => `<button data-i="${i}">${a}</button>`).join('')}<p aria-live="polite"></p></div>` : ''}
     <div class="pn"><a class="btn ghost" href="${prev}">이전</a><a class="btn" href="${next}">${!last ? '다음' : lessons[li + 1] ? `다음 강의: ${lessons[li + 1].title}` : '목차로 돌아가기'}</a></div>`;
   text.scrollTop = 0;
@@ -60,7 +63,8 @@ function lesson(li, si, scene) {
 
   cleanup?.(); cleanup = null;
   if (S.widget) {
-    stage?.destroy(); stage = null; box.className = 'stage bench'; box.innerHTML = ''; cleanup = widgets[S.widget](box) || null;
+    stage?.destroy(); stage = null; box.className = 'stage bench'; box.innerHTML = ''; box.scrollTop = 0;
+    cleanup = widgets[S.widget](box, scene) || null;
   } else {
     if (!stage || stageHost !== box) { box.className = 'stage'; stage = makeStage(box); stageHost = box; }
     box.querySelector('.info').hidden = true; stage.setWorld(S.world);
@@ -84,5 +88,6 @@ addEventListener('keydown', e => {
   const pn = document.querySelectorAll('.pn a');
   if (pn.length && e.key === 'ArrowRight') pn[1].click(); else if (pn.length && e.key === 'ArrowLeft') pn[0].click();
   else if (e.key === ' ' && stage) { e.preventDefault(); stage.toggle(); stage.sync(); }
+  else if (e.key === ' ' && app.querySelector('.motion-play')) { e.preventDefault(); app.querySelector('.motion-play').click(); }
 });
 route();

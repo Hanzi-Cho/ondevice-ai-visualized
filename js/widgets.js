@@ -111,4 +111,5 @@ function timeline(host) {
   inp.oninput = draw; draw();
 }
 
-export const widgets = { neuron, race, frames, memory, quant, budget, timeline };
+import { partitionWidgets } from './partition-motion.js';
+export const widgets = { neuron, race, frames, memory, quant, budget, timeline, ...partitionWidgets };
